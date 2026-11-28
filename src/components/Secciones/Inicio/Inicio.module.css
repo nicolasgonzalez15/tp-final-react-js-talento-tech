@@ -1,0 +1,95 @@
+/*.inicio{
+  padding: 20px;
+  background-color: #f5f5f5;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}  */
+
+.inicioContainer {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Hero / Bienvenida */
+.inicioHero {
+  background: #f8fafc;
+  border-radius: 12px;
+  padding: 60px 20px;
+  text-align: center;
+  margin-bottom: 40px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.inicioHeroContent h1 {
+  font-size: 2.5rem;
+  color: #1e293b;
+  margin-bottom: 15px;
+}
+
+.inicioHeroContent p {
+  font-size: 1.1rem;
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.inicioHeroLinks {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+}
+
+/* Botones genéricos */
+.btnMain, .btnOutline {
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btnMain {
+  background-color: #3b82f6;
+  color: #ffffff;
+}
+
+.btnMain:hover {
+  background-color: #2563eb;
+}
+
+.btnOutline {
+  background-color: transparent;
+  color: #3b82f6;
+  border: 2px solid #3b82f6;
+}
+
+.btnOutline:hover {
+  background-color: #eff6ff;
+}
+
+/* Sección Destacados */
+.inicioDestacados {
+  margin-top: 20px;
+}
+
+.sectionTitle {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.destacadoTag {
+  background-color: #fef3c7;
+  color: #b45309;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.sectionTitle h2 {
+  font-size: 1.8rem;
+  color: #1e293b;
+  margin-top: 10px;
+}

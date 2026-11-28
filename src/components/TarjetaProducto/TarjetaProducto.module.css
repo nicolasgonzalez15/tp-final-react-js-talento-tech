@@ -1,0 +1,159 @@
+/* Contenedor principal de la tarjeta */
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 280px;
+  background-color: var(--bg-primary);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  border: 1px solid var(--bg-secondary);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Imagen de la botella con fondo blanco */
+.tarjeta img {
+  width: 100%;
+  height: 240px;
+  object-fit: contain; /*cover - cuadrada*/
+  background-color: var(--bg-primary);
+  padding: 1rem;
+}
+
+/* Sección de contenido de la tarjeta */
+.contenidoTarjeta {
+  padding: 1.25rem 1.25rem 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  flex-grow: 1;
+}
+
+/* 1. Tipo de producto */
+.contenidoTarjeta .tipoProducto {
+  margin: 0 0 0.35rem 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-accent);
+}
+
+/* 2. Nombre del producto  */
+.contenidoTarjeta .nombreProducto {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text-main);
+  line-height: 1.2;
+}
+
+/* 3. Precio del producto  */
+.contenidoTarjeta .precioProducto {
+  margin: 0 0 1rem 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.preciosProducto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0 0 0.5rem 0;
+}
+
+.precioLista {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 0.9rem;
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+.precioFinal {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.sinPrecioOferta{
+  visibility: hidden;
+}
+
+/* 4. Botón de acción  */
+.contenidoTarjeta button {
+  margin-top: 0.5rem;
+  width: 100%;
+  background-color: var(--color-accent);
+  color: var(--bg-primary);
+  border: none;
+  padding: 0.65rem 1rem;
+  border-radius: 6px;
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.contenidoTarjeta button:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.contenidoTarjeta button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.featuresProducto{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+/*Contador*/
+
+.contador{
+    display: flex;
+    flex-direction:row;
+    justify-content:flex-start;
+    align-items: center;
+    width: 30%;
+    padding: 0.5rem 0.5rem 0.5rem 0;
+    gap:10px;
+}
+
+.contador p{
+    margin: 0;
+    min-width: 2ch;
+    text-align: center;
+}
+
+.contador button{
+    font-size: 1rem;
+}
+
+.contador button:disabled{
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.cantDisponibles{
+  font-size: 0.75rem;
+  color:var(--color-accent);
+}
+
+@media (max-width:600px) {
+  .tarjeta {
+    max-width: 90%;
+  }
+}

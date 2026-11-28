@@ -1,0 +1,156 @@
+.header{
+  background-color: var(--bg-secondary);
+  padding: 1rem 2rem;
+  border-bottom: 2px solid #E5DFD3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.headerContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.headerLogo{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logoImg{
+    width: 32px;
+    height: 32px;
+}
+
+.logoTitle {
+  color: var(--text-main); 
+  font-size: 1.5em;
+  font-weight: 900;
+  transition: color 0.2s ease;    
+}
+
+/* --- ESTILOS DESKTOP: Alineado a la derecha --- */
+.navContainer {
+  display: flex;
+  justify-content: flex-end; /* Envía el menú hacia la derecha en pantallas grandes */
+}
+
+.navStyle{
+    display: flex;
+    flex-direction: row;
+    gap: 18px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+}
+
+.linkStyle{
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.linkStyle:hover, .logoTitle:hover{
+  color: var(--color-accent);
+}
+
+.cartBadge {
+  background-color: var(--color-accent, #ff4757);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 50rem;
+  margin-left: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  vertical-align: middle;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 21px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  z-index: 10;
+}
+
+.hamburger .bar {
+  width: 100%;
+  height: 3px;
+  background-color: var(--text-main);
+  border-radius: 3px;
+  transition: all 0.3s ease-in-out;
+}
+
+.hamburger.open .bar:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+
+.hamburger.open .bar:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open .bar:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
+}
+
+/* --- MEDIA QUERY RESPONSIVE (< 768px): Hamburguesa y Centrado --- */
+@media (max-width: 768px){
+  .header {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem;
+  }
+
+  .headerContainer {
+    width: 100%;
+  }
+
+  .hamburger {
+    display: flex; /* Muestra la hamburguesa en móvil */
+  }
+
+  .navContainer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease-in-out, padding 0.35s ease-in-out;
+    width: 100%;
+    justify-content: center; /* Asegura que el contenedor colapsado esté centrado */
+  }
+
+  .navContainer.active {
+    max-height: 400px;
+    padding-top: 1rem;
+    padding-bottom: 0.5rem;
+  }
+
+  /* Centra los items del menú cuando se despliega la hamburguesa */
+  .navStyle{
+    flex-direction: column;
+    align-items: center; /* Alinea los textos al centro */
+    gap: 14px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .linkStyle {
+    display: block;
+    width: 100%;
+    padding: 4px 0;
+  }
+}

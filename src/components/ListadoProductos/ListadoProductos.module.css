@@ -1,0 +1,198 @@
+.contenedor {
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.subtitulo {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-main, #1f2937);
+  margin: 0 0 1rem 0;
+}
+
+.vacio {
+  padding: 1rem;
+  color: var(--text-muted, #6b7280);
+}
+
+.listadoProductos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.productoItem {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 16px;
+  padding: 14px;
+  border: 1px solid var(--border-color, #d1d5db);
+  border-radius: 10px;
+  background-color: var(--bg-secondary, #ffffff);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  min-width: 0;
+}
+
+.productoItem:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.09);
+  border-color: var(--accent-color, #6b7280);
+}
+
+.imagenBox {
+  flex: 0 0 135px;
+  width: 135px;
+  height: 135px;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: var(--bg-tertiary, #f3f4f6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sinImagen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: var(--text-muted, #6b7280);
+  text-align: center;
+  padding: 8px;
+}
+
+.detallesBox {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.nombre {
+  margin: 0 0 8px 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-main, #111827);
+  overflow-wrap: break-word;
+}
+
+.listaDatos {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.92rem;
+}
+
+.datoFila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.datoFila dt {
+  font-weight: 600;
+  color: var(--text-muted, #4b5563);
+}
+
+.datoFila dd {
+  margin: 0;
+  color: var(--text-main, #1f2937);
+  overflow-wrap: break-word;
+}
+
+.precioLista {
+  font-weight: 600;
+}
+
+.precioOferta {
+  font-weight: 700;
+  color: #15803d;
+}
+
+.noDisponible {
+  color: var(--text-muted, #6b7280);
+  font-size: 0.88rem;
+}
+
+.accionesBox {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-color, #e5e7eb);
+}
+
+.btnListado {
+  background-color: var(--accent-color, #3b82f6);
+  color: var(--bg-primary, #ffffff);
+  border: none;
+  padding: 0.45rem 0.85rem;
+  border-radius: 6px;
+  font-family: var(--font-family, Arial, sans-serif);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.btnListado:hover {
+  opacity: 0.92;
+}
+
+.btnEditar {
+  background-color: var(--accent-color, #2563eb);
+}
+
+.btnEliminar {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.btnEliminar:hover {
+  background-color: #b91c1c;
+}
+
+/* Tablets y pantallas medianas: 1 card por fila, manteniendo imagen a la izquierda */
+@media (max-width: 900px) {
+  .listadoProductos {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Celulares: imagen arriba y datos debajo para que no se apriete el texto */
+@media (max-width: 520px) {
+  .productoItem {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .imagenBox {
+    flex: none;
+    width: 100%;
+    height: 180px;
+  }
+
+  .accionesBox .btnListado {
+    flex: 1 1 auto;
+  }
+}
