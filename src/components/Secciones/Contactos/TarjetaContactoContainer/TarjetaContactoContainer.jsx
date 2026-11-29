@@ -1,5 +1,8 @@
 import { useState,useEffect } from "react"
 import TarjetaContactoList from "../TarjetaContactoList/TarjetaContactoList"
+import { readContactos } from "../../../../services/contactosServices";
+import PaginaNoEncontrada from "../../PaginaNoEncontrada/PaginaNoEncontrada";
+import Cargando from "../../Cargando/Cargando";
 
 const TarjetaContactoContainer = () => {
 
@@ -8,33 +11,31 @@ const TarjetaContactoContainer = () => {
     const [cargando, setCargando] = useState(true);
 
     useEffect(() => {
-        const obtenerContactos = async () => {
-            try {
-                const respuesta = await fetch('/data/contactos.json');
-                
-                if (!respuesta.ok) {
-                    throw new Error('No se pudo cargar la información de los contactos');
-                }
-                
-                const datos = await respuesta.json();
-                setContactos(datos);
-            } catch (err) {
-                setError(err.message);
-            } finally {
-                setCargando(false);
-            }
-        };
-
-        obtenerContactos();
+        readContactos()
+        .then((datos) => setContactos(datos))
+        .catch((error) => {
+            setError(error.message);
+        })
+        .finally(() => {
+            setCargando(false);
+        });
     }, []);
 
-    if (cargando) {
-        return <p>Cargando contactos, por favor espere...</p>;
-    }
+   if (cargando) {
+    return <Cargando />;
+  }
 
-    if (error) {
-        return <p>Error: {error}</p>;
-    }
+  if (error) {
+    return (
+        <>
+            <PaginaNoEncontrada
+                codError={error.codError}
+                tituloError={error.tituloError}
+                msjError={error.msjError}
+            />
+        </>
+    );
+  }
 
 
   return (

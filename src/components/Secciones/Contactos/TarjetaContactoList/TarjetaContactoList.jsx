@@ -8,7 +8,7 @@ const TarjetaContactoList = ({contactos}) => {
       <h2 className={styles.contactosTitulo}>Nosotros</h2>
       <div className={styles.gridContainer}>
         {contactos.map(contacto => (
-            <TarjetaContacto key={contacto.id} nombre={contacto.nombre} puesto={contacto.puesto} bio={contacto.bio} imagen={contacto.imagen} />
+            <TarjetaContacto key={contacto.id} nombre={contacto.nombre} puesto={contacto.puesto} bio={contacto.bio} imagen={contacto.imagen} mail={contacto.mail} />
         ))}
       </div>
 
