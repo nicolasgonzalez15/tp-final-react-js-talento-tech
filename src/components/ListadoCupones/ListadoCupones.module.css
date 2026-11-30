@@ -1,0 +1,81 @@
+.contenedor {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.subtitulo {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+.vacio {
+  text-align: center;
+  color: #666;
+  padding: 1.5rem;
+}
+
+.listadoCupones {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cuponItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+.detallesBox {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.titulo,
+.codigo,
+.descuento {
+  margin: 0;
+}
+
+.codigo {
+  font-family: monospace;
+  background: #f4f4f4;
+  padding: 0.2rem 0.4rem;
+  border-radius: 4px;
+}
+
+.descuento {
+  font-weight: bold;
+  color: #0a7;
+}
+
+.accionesBox {
+  flex-shrink: 0;
+}
+
+.btnListado {
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btnEliminar {
+  background: #fee;
+  color: #b00;
+  border: 1px solid #f99;
+}
+
+.btnEliminar:hover {
+  background: #c00;
+  color: #fff;
+}

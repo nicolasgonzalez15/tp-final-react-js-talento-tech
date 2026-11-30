@@ -10,6 +10,7 @@ import DetalleProducto from './components/DetalleProducto/DetalleProducto';
 import FormularioContacto from './components/FormularioContacto/FormularioContacto';
 import Cart from './components/Cart/Cart';
 import Gestion from './components/Gestion/Gestion';
+import GestionCupones from './components/GestionCupones/GestionCupones';
 
 function App() {
 
@@ -21,6 +22,7 @@ function App() {
         <Route path="/productos" element={<TarjetaProductoContainer />} />
         <Route path="/nuevo" element={<FormularioContainer />} />
         <Route path="/gestion" element={<Gestion />} />
+        <Route path="/cupones" element={<GestionCupones />} />
         <Route path="/contacto" element={<FormularioContacto />} />
         <Route path="/nosotros" element={<TarjetaContactoContainer />} />
         <Route path="/productos/:id" element={<DetalleProducto />} />

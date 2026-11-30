@@ -39,6 +39,7 @@ const Header = ({titulo}) => {
                     <li className="nav-item"><Link to="/" className={styles.linkStyle} onClick={closeMenu}>Inicio</Link></li>
                     <li className="nav-item"><Link to="/productos" className={styles.linkStyle} onClick={closeMenu}>Catálogo</Link></li>
                     <li className="nav-item"><Link to="/gestion" className={styles.linkStyle} onClick={closeMenu}>Gestión</Link></li>
+                    <li className="nav-item"><Link to="/cupones" className={styles.linkStyle} onClick={closeMenu}>Cupones</Link></li>
                     <li className="nav-item"><Link to="/nosotros" className={styles.linkStyle} onClick={closeMenu}>Nosotros</Link></li>
                     <li className="nav-item"><Link to="/contacto" className={styles.linkStyle} onClick={closeMenu}>Contacto</Link></li>
                     <li className="nav-item">
