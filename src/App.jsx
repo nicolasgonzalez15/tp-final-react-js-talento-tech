@@ -11,6 +11,8 @@ import FormularioContacto from './components/FormularioContacto/FormularioContac
 import Cart from './components/Cart/Cart';
 import Gestion from './components/Gestion/Gestion';
 import GestionCupones from './components/GestionCupones/GestionCupones';
+import Login from './components/Login/Login';
+import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 
 function App() {
 
@@ -21,11 +23,26 @@ function App() {
         <Route path="/" element={<Inicio />} />
         <Route path="/productos" element={<TarjetaProductoContainer />} />
         <Route path="/nuevo" element={<FormularioContainer />} />
-        <Route path="/gestion" element={<Gestion />} />
-        <Route path="/cupones" element={<GestionCupones />} />
+        <Route
+          path="/gestion"
+          element={
+            <ProtectedRoute rolesPermitidos={["admin"]}>
+              <Gestion />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/cupones"
+          element={
+            <ProtectedRoute rolesPermitidos={["admin"]}>
+              <GestionCupones />
+            </ProtectedRoute>
+          }
+        />
         <Route path="/contacto" element={<FormularioContacto />} />
         <Route path="/nosotros" element={<TarjetaContactoContainer />} />
         <Route path="/productos/:id" element={<DetalleProducto />} />
+        <Route path="/login" element={<Login />} />
         <Route path="/carrito" element={<Cart />} />
         <Route path="*" element={<PaginaNoEncontrada />} />
       </Route>
